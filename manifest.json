@@ -1,7 +1,7 @@
 {
   "name": "Camara PWA Galería",
-  "short_name": "CamaraPWA",
-  "description": "PWA de cámara con galería temporal y cambio de cámara.",
+  "short_name": "GaleriaPWA",
+  "description": "PWA de cámara con galería.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
