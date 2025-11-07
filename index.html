@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d6efd" />
+  <title>PWA Cámara Galería</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./images/icons/apple-icon-180x180.png" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      color: #0d6efd;
+      margin-bottom: 0.5rem;
+    }
+
+    button {
+      background-color: #0d6efd;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 0.4rem;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background-color: #0b5ed7;
+    }
+
+    #cameraContainer {
+      margin-top: 10px;
+    }
+
+    video, canvas {
+      width: 95%;
+      max-width: 420px;
+      border-radius: 10px;
+      margin-top: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      background: #000;
+    }
+
+    #gallery {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 8px;
+      border-top: 2px solid #ccc;
+    }
+
+    #gallery img {
+      height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 600px) {
+      button {
+        width: 90%;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>📸 Cámara PWA</h1>
+
+  <button id="toggleCamera">Usar Cámara Frontal</button>
+  <button id="openCamera">Abrir Cámara</button>
+
+  <div id="cameraContainer" style="display: none;">
+    <video id="video" autoplay playsinline></video><br>
+    <button id="takePhoto">Tomar Foto</button>
+    <button id="clearGallery" style="background-color: #dc3545;">Limpiar Galería</button><br>
+    <canvas id="canvas" style="display:none;"></canvas>
+  </div>
+
+  <div id="gallery"></div>
+
+  <script src="./app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('SW registrado correctamente'))
+        .catch(err => console.log('Error al registrar el SW:', err));
+    }
+  </script>
+</body>
+</html>
